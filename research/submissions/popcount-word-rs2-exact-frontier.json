@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: popcount word vs RS(2^m,2) over Rat exact list frontier: nonconstant at most m+1, empty cliff to C(m,2), middle-constant maximizers iff",
+  "claim": "For every m >= 4, the popcount word x |-> pc x on the 2^m binary words (pc x = number of true coordinates, vl x = binary value of x) against the dimension-two Reed-Solomon code of affine lines a * vl x + b over Rat has an exact list frontier, all five parts proved in one theorem: (1) every nonconstant line (a != 0) agrees with the popcount word in at most m+1 points; (2) every constant line b = c (c a natural) agrees in exactly C(m,c) points, the binomial level census; (3) agreement at least m+2 holds if and only if the line is a constant binomial level (a = 0, b = c, C(m,c) >= m+2), so the list above m+1 is exactly the binomial constants; (4) the maximum agreement is the middle binomial coefficient C(m, floor(m/2)), attained if and only if the line is one of the two middle constants b = floor(m/2) or b = ceil(m/2) — in particular the maximizer is unique if and only if m is even, and the distance from the popcount word to RS(2^m,2) is exactly 2^m - C(m, floor(m/2)); (5) the agreement spectrum has an empty cliff: no line agrees in any number of points strictly between m+1 and C(m,2). Formalised in Lean 4.36.0, theorem PopcountRS.popcount_rs2_exact_frontier, axioms propext/Classical.choice/Quot.sound only.",
+  "novelty": "No credited or open card treats the popcount (Hamming-weight) word as an RS centre: triple dedup re-run 2026-12-16 (447 credited slugs, no bricks index in the research tree, PR title search for popcount/hamming-weight/digit-sum) has no popcount/digit-sum/weight-word hit. The closest prior card is the credited few-valued centre frontier (#876), which bounds nonconstant agreement by the number of centre values and puts the list above that bound inside the constants, for an abstract few-valued centre. It does not compute any constant level size, so it cannot give the binomial census C(m,c), the empty cliff (m+1, C(m,2)), the exact maximum C(m, floor(m/2)), or the middle-constant maximizer classification with its even/odd uniqueness dichotomy proved here; those come from the popcount level-set structure (support-size fibres are powersetCard fibres) plus strict binomial unimodality at the middle, a different mechanism from the abstract value-count bound. Open word-centre neighbours (bit-reversal, sign, staircase, sawtooth, leading-zero words vs RS(2^m,2) or RS(n,2)) have different words, different spectra (frontier 2^ceil(m/2), {0,1,2,E,O}, block-diagonal maximizers) and no binomial level census. The popcount word is the canonical Hamming-weight centre for binary RS proximity, with no credited or open representative.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#876 (merged) — few-valued RS centre proximity frontier: nonconstant agreement at most m(k-1), list above it exactly the constants.",
+      "relationship": "Closest prior card and disclosed near neighbour: the nonconstant bound and list-inside-constants shape for an abstract few-valued centre. It computes no constant agreement level, so the binomial census, empty cliff to C(m,2), exact maximum and middle-constant maximizer iff classification here are new quantities, proved from popcount support fibres and strict middle unimodality."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1394 (open) — bit-reversal word rev_m vs RS(2^m,2) over Rat: exact frontier 2^ceil(m/2), maximizer classification, half-tier gap.",
+      "relationship": "Same domain shape (binary words, affine lines over Rat) but a different word: bit-reversal fibres are palindromic, frontier is a power of two; popcount fibres are binomial, frontier is the middle binomial coefficient with an empty cliff below C(m,2). No overlap in word, spectrum, or proof."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#837 (merged) — kink word |t-c| vs RS(n,2): spectrum {0,1,2,c+1,n-c} with gap and maximizers.",
+      "relationship": "Credited word centre on a line domain, but a piecewise-linear word with five-level spectrum; popcount is a binary Hamming-weight word whose constant levels are all binomial coefficients and whose list above m+1 is exactly those levels."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#822 (open) — sign word (-1)^t vs RS(n,2): spectrum {0,1,2,E,O}, maximizers and distance.",
+      "relationship": "Two-valued word; its top levels are parity counts E,O. Popcount takes m+1 values with binomial fibres; maximum, cliff and maximizer dichotomy are different."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#836 (open) — staircase word floor(t/2) vs RS(2m,2): spectrum {0,1,2,m}, two slope-1/2 maximizers.",
+      "relationship": "Monotone step word with nonconstant maximizers; popcount maximizers are exactly the middle constants, unique iff m even, and no nonconstant line exceeds m+1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1109 (open) — leading-zero centre vs RS(2^m,2): spectrum gap, horizontal census 2^(m-1-c), maximizer and distance.",
+      "relationship": "Binary-word centre with geometric level census 2^(m-1-c); popcount level census is binomial C(m,c), giving a middle-binomial maximum and C(m,2) cliff instead of a power-of-two census."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement; exact word-centre list frontiers, level censuses and maximizer classifications for RS(2^m,2).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Fresh triple dedup re-run 2026-12-16 before claiming this reserve: credited ledger 447 submission slugs on research (no popcount slug; centre/word slugs are monomial/Frobenius/trace/norm/inverse/delta/Legendre/few-valued/kink families), research tree 906 entries with no bricks index, and GitHub PR title search (popcount/hamming weight/digit sum) contains no popcount word centre; nearest neighbours #876 (few-valued, merged), #1394 (bit-reversal, open), #837 (kink, merged), #822/#836/#1109 (sign/staircase/leading-zero, open) are distinguished in prior_art. The popcount word is not a codeword translate of any credited centre: its level census is the full binomial distribution, unlike any credited centre spectrum."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/popcount-word-rs2-exact-frontier.json",
+    "reproduce": "Replay PopcountRS.popcount_rs2_exact_frontier from the artifact bundle with Lean 4.36.0 (--trust=0) and the pinned Mathlib (fc4f59e): imports Mathlib.Combinatorics.Colex, Mathlib.Data.Nat.Choose.Basic, Mathlib.Data.Finset.Powerset, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith (in the bundle imports array). Local check: lean --trust=0 popcount-rs2.lean exits 0 in ~3 s; #print axioms gives propext, Classical.choice, Quot.sound only; no sorry/native_decide/bv_decide. Brute-force check m=1..8 over all lines through pairs of popcount graph points matched the maximum, binomial levels above m+1, and the empty cliff before formalisation."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x36A13A134494ed64476BD5AbCe91298a098914E8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the popcount word family after fresh triple dedup of the credited ledger, research tree and open/closed PR titles; brute-force checked m=1..8; wrote the Lean proof (value-injectivity via geometric-sum injectivity, powersetCard level census, strict binomial middle unimodality, cliff bound); verified locally with Lean 4.36.0 --trust=0."
+  },
+  "limitations": "Dimension two and affine lines over Rat only; RS(2^m,k) for k>2, finite-field evaluation domains, and punctured domains are not covered. The nonconstant bound m+1 is the exact list threshold for the dichotomy but is not claimed attained by a nonconstant line (brute force m<=8 shows nonconstant maxima well below m+1); exactness is in the constant binomial census, the empty cliff (m+1, C(m,2)), the maximum, and the maximizer classification. It is one explicit word centre, not a proximity-gap theorem for arbitrary centres, and the few-valued frontier (#876) already gives the abstract nonconstant bound shape disclosed in prior_art."
+}
